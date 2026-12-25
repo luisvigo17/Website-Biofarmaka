@@ -1,0 +1,1723 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Biofarmaka Insight Hub — Indonesia (2021–2025)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --bg: #f4f7f5;
+      --bg-mesh: radial-gradient(circle at 0% 0%, rgba(16,185,129,0.08) 0%, transparent 45%),
+                 radial-gradient(circle at 100% 10%, rgba(13,148,136,0.07) 0%, transparent 40%);
+      --surface: #ffffff;
+      --surface-2: #f8faf9;
+      --surface-3: #eff4f1;
+      --text: #0f172a;
+      --text-2: #334155;
+      --muted: #64748b;
+      --border: #d8e5de;
+      --border-soft: #e6ece8;
+      --accent: #059669;
+      --accent-2: #0d9488;
+      --accent-soft: #ecfdf5;
+      --accent-text: #065f46;
+      --amber: #d97706;
+      --amber-soft: #fef3c7;
+      --red: #dc2626;
+      --red-soft: #fee2e2;
+      --blue: #2563eb;
+      --blue-soft: #eff6ff;
+      --grad-hero: linear-gradient(135deg, #022c22 0%, #065f46 50%, #0d9488 100%);
+      --grad-primary: linear-gradient(135deg, #059669 0%, #0d9488 100%);
+      --shadow-xs: 0 1px 2px rgba(6, 78, 59, 0.04);
+      --shadow-sm: 0 4px 12px -4px rgba(6, 78, 59, 0.08);
+      --shadow-md: 0 16px 36px -18px rgba(6, 78, 59, 0.16);
+      --shadow-hover: 0 20px 42px -16px rgba(5, 150, 105, 0.22);
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #07110e;
+      --bg-mesh: radial-gradient(circle at 0% 0%, rgba(16,185,129,0.12) 0%, transparent 45%),
+                 radial-gradient(circle at 100% 0%, rgba(20,184,166,0.08) 0%, transparent 40%);
+      --surface: #0e1c18;
+      --surface-2: #132520;
+      --surface-3: #19302a;
+      --text: #f0fdf4;
+      --text-2: #cbd5e1;
+      --muted: #94a3b8;
+      --border: #1e3831;
+      --border-soft: #1a302a;
+      --accent: #10b981;
+      --accent-2: #14b8a6;
+      --accent-soft: #064e3b;
+      --accent-text: #a7f3d0;
+      --amber: #f59e0b;
+      --amber-soft: #451a03;
+      --red: #f87171;
+      --red-soft: #450a0a;
+      --blue: #60a5fa;
+      --blue-soft: #172554;
+      --grad-hero: linear-gradient(135deg, #022c22 0%, #047857 52%, #0f766e 100%);
+      --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.3);
+      --shadow-sm: 0 4px 14px -4px rgba(0, 0, 0, 0.4);
+      --shadow-md: 0 16px 36px -14px rgba(0, 0, 0, 0.55);
+      --shadow-hover: 0 20px 42px -14px rgba(16, 185, 129, 0.25);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      background-image: var(--bg-mesh);
+      background-attachment: fixed;
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+      transition: background-color 0.25s ease, color 0.25s ease;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ===== TOP APP BAR ===== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-soft);
+      transition: background 0.25s ease;
+    }
+    [data-theme="dark"] .topbar {
+      background: rgba(14, 28, 24, 0.84);
+    }
+    .topbar-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+    }
+    .brand-logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      background: var(--grad-hero);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 1.25rem;
+      box-shadow: 0 8px 18px -6px rgba(5, 150, 105, 0.45);
+      flex-shrink: 0;
+    }
+    .brand-text h1 {
+      font-size: 1.02rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      color: var(--text);
+    }
+    .brand-text p {
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    /* Segmented Navigation */
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .nav-tabs {
+      display: inline-flex;
+      background: var(--surface-3);
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid var(--border-soft);
+      gap: 2px;
+      overflow-x: auto;
+      max-width: 100%;
+    }
+    .tab-btn {
+      background: transparent;
+      color: var(--text-2);
+      border: none;
+      padding: 7px 14px;
+      border-radius: 9px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    .tab-btn:hover { color: var(--text); background: rgba(5, 150, 105, 0.08); }
+    .tab-btn.active {
+      background: var(--surface);
+      color: var(--accent);
+      font-weight: 700;
+      box-shadow: var(--shadow-sm);
+    }
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      border: 1px solid var(--border-soft);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      font-size: 1rem;
+      transition: all 0.2s ease;
+    }
+    .icon-btn:hover { border-color: var(--accent); transform: translateY(-1px); }
+
+    /* ===== MAIN CONTAINER ===== */
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 20px 24px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* ===== FILTER BAR ===== */
+    .filter-bar {
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 12px 18px;
+      box-shadow: var(--shadow-xs);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .filter-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-right: 2px;
+    }
+    .year-pills {
+      display: inline-flex;
+      background: var(--surface-3);
+      padding: 3px;
+      border-radius: 999px;
+      gap: 2px;
+    }
+    .pill {
+      border: none;
+      background: transparent;
+      color: var(--text-2);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .pill:hover { color: var(--text); }
+    .pill.active {
+      background: var(--grad-primary);
+      color: #fff;
+      font-weight: 700;
+      box-shadow: 0 4px 12px -4px rgba(5, 150, 105, 0.55);
+    }
+    .select-styled, .input-styled {
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.83rem;
+      font-weight: 600;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .select-styled:focus, .input-styled:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.14);
+    }
+    .reset-link {
+      background: none;
+      border: none;
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      padding: 4px 8px;
+      border-radius: 6px;
+    }
+    .reset-link:hover { background: var(--accent-soft); }
+
+    /* ===== PANELS ===== */
+    .tab-panel {
+      display: none;
+      flex-direction: column;
+      gap: 20px;
+      animation: slideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .tab-panel.active { display: flex; }
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===== HERO BANNER ===== */
+    .hero {
+      background: var(--grad-hero);
+      color: #fff;
+      border-radius: var(--radius-lg);
+      padding: 26px 28px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -40px; top: -60px;
+      width: 260px; height: 260px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(52,211,153,0.28) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.16);
+      border: 1px solid rgba(255,255,255,0.24);
+      margin-bottom: 10px;
+    }
+    .hero-left h2 {
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      margin-bottom: 6px;
+    }
+    .hero-left p {
+      font-size: 0.88rem;
+      color: rgba(236, 253, 245, 0.9);
+      max-width: 680px;
+    }
+    .hero-stat {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      backdrop-filter: blur(10px);
+      border-radius: 16px;
+      padding: 16px 22px;
+      min-width: 220px;
+      text-align: right;
+      position: relative;
+      z-index: 1;
+    }
+    .hero-stat span { display: block; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; opacity: 0.85; }
+    .hero-stat strong { display: block; font-size: 1.75rem; font-weight: 800; letter-spacing: -0.03em; margin-top: 2px; }
+    .hero-stat small { display: block; font-size: 0.76rem; color: #a7f3d0; font-weight: 600; margin-top: 2px; }
+
+    /* ===== KPI CARDS ===== */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    @media (max-width: 1024px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 560px) { .kpi-grid { grid-template-columns: 1fr; } }
+
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-xs);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .kpi:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); border-color: var(--border); }
+    .kpi-head { display: flex; justify-content: space-between; align-items: center; }
+    .kpi-icon {
+      width: 36px; height: 36px; border-radius: 10px;
+      display: grid; place-items: center; font-size: 1.05rem;
+    }
+    .kpi-icon.green { background: var(--accent-soft); color: var(--accent-text); }
+    .kpi-icon.teal { background: #ccfbf1; color: #115e59; }
+    .kpi-icon.amber { background: var(--amber-soft); color: var(--amber); }
+    .kpi-icon.blue { background: var(--blue-soft); color: var(--blue); }
+    [data-theme="dark"] .kpi-icon.teal { background: #134e4a; color: #99f6e4; }
+    .kpi-badge {
+      font-size: 0.72rem; font-weight: 700; padding: 3px 9px; border-radius: 999px;
+      background: var(--surface-3); color: var(--text-2);
+    }
+    .kpi-badge.up { background: var(--accent-soft); color: var(--accent-text); }
+    .kpi-badge.down { background: var(--red-soft); color: var(--red); }
+    .kpi-title { font-size: 0.76rem; font-weight: 600; color: var(--muted); }
+    .kpi-value { font-size: 1.55rem; font-weight: 800; letter-spacing: -0.025em; line-height: 1.15; }
+    .kpi-foot { font-size: 0.77rem; color: var(--muted); }
+
+    /* ===== BENTO GRID & CARDS ===== */
+    .grid-2 { display: grid; grid-template-columns: 1.15fr 1fr; gap: 18px; }
+    .grid-equal { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    @media (max-width: 960px) { .grid-2, .grid-equal { grid-template-columns: 1fr; } }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .card-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .card-head h3 { font-size: 1.02rem; font-weight: 800; letter-spacing: -0.015em; }
+    .card-head p { font-size: 0.79rem; color: var(--muted); margin-top: 2px; }
+
+    .chart-box { position: relative; height: 295px; width: 100%; }
+    .chart-box-tall { position: relative; height: 400px; width: 100%; }
+
+    /* ===== INSIGHT CARDS ===== */
+    .insight-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .ins-card {
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      box-shadow: var(--shadow-xs);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .ins-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-sm); }
+    .ins-card.amber { border-left-color: #f59e0b; }
+    .ins-card.blue { border-left-color: #2563eb; }
+    .ins-card.red { border-left-color: #ef4444; }
+    .ins-tag {
+      font-size: 0.68rem; font-weight: 800; text-transform: uppercase;
+      letter-spacing: 0.06em; color: var(--accent);
+    }
+    .ins-card.amber .ins-tag { color: var(--amber); }
+    .ins-card.blue .ins-tag { color: var(--blue); }
+    .ins-card.red .ins-tag { color: var(--red); }
+    .ins-card h4 { font-size: 0.96rem; font-weight: 800; }
+    .ins-card p { font-size: 0.82rem; color: var(--text-2); line-height: 1.5; }
+
+    /* ===== PUBLIC HELPER WIDGETS ===== */
+    .rank-list { display: flex; flex-direction: column; gap: 10px; }
+    .rank-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 12px 15px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .rank-num {
+      width: 30px; height: 30px; border-radius: 9px;
+      background: var(--grad-primary); color: #fff;
+      font-weight: 800; font-size: 0.82rem;
+      display: grid; place-items: center; flex-shrink: 0;
+    }
+    .rank-num.silver { background: linear-gradient(135deg, #64748b, #475569); }
+    .rank-num.bronze { background: linear-gradient(135deg, #d97706, #b45309); }
+    .rank-info { flex: 1; min-width: 0; }
+    .rank-info strong { display: block; font-size: 0.9rem; font-weight: 700; }
+    .rank-info span { font-size: 0.77rem; color: var(--muted); }
+    .rank-bar-bg {
+      width: 100%; height: 6px; border-radius: 999px;
+      background: var(--surface-3); margin-top: 6px; overflow: hidden;
+    }
+    .rank-bar-fill {
+      height: 100%; border-radius: 999px; background: var(--grad-primary);
+    }
+    .rank-val { text-align: right; flex-shrink: 0; }
+    .rank-val strong { display: block; font-size: 0.88rem; color: var(--accent-text); }
+    .rank-val small { font-size: 0.72rem; color: var(--muted); }
+
+    /* Benefit Filter Chips */
+    .chip-row { display: flex; flex-wrap: wrap; gap: 7px; }
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text-2);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .chip:hover { border-color: var(--accent); color: var(--accent); }
+    .chip.active { background: var(--accent); color: #fff; border-color: transparent; }
+
+    .benefit-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 14px;
+    }
+    .benefit-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .benefit-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .benefit-top { display: flex; justify-content: space-between; align-items: center; }
+    .benefit-top h4 { font-size: 0.95rem; font-weight: 800; }
+    .cat-pill {
+      font-size: 0.67rem; font-weight: 700; padding: 3px 8px; border-radius: 999px;
+      background: var(--accent-soft); color: var(--accent-text);
+    }
+    .benefit-card p { font-size: 0.8rem; color: var(--text-2); }
+    .benefit-olahan {
+      margin-top: auto;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    /* ===== BUTTONS ===== */
+    .btn-primary {
+      background: var(--grad-primary);
+      border: none;
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 0.8rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 4px 12px -4px rgba(5, 150, 105, 0.5);
+      transition: opacity 0.2s, transform 0.15s;
+    }
+    .btn-primary:hover { opacity: 0.92; transform: translateY(-1px); }
+
+    /* ===== TABLE ===== */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.82rem; text-align: left; }
+    thead { background: var(--surface-3); position: sticky; top: 0; z-index: 2; }
+    th {
+      padding: 11px 13px;
+      font-size: 0.71rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      border-bottom: 1px solid var(--border-soft);
+      cursor: pointer;
+      white-space: nowrap;
+      user-select: none;
+    }
+    th:hover { color: var(--accent); }
+    td {
+      padding: 10px 13px;
+      border-bottom: 1px solid var(--border-soft);
+      white-space: nowrap;
+      color: var(--text-2);
+    }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover td { background: var(--surface-2); color: var(--text); }
+    .num { text-align: right; font-variant-numeric: tabular-nums; }
+    .share-pill {
+      display: inline-block; padding: 2px 9px; border-radius: 999px;
+      font-size: 0.72rem; font-weight: 700;
+      background: var(--accent-soft); color: var(--accent-text);
+    }
+    .empty-state {
+      text-align: center;
+      padding: 36px 20px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    /* ===== TOAST ===== */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #064e3b;
+      color: #ecfdf5;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      box-shadow: 0 12px 28px -8px rgba(0, 0, 0, 0.35);
+      transform: translateY(80px);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      z-index: 100;
+    }
+    .toast.show { transform: translateY(0); opacity: 1; }
+
+    /* ===== FOOTER ===== */
+    .footer {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--muted);
+      padding: 10px 0 4px;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    @media (max-width: 720px) {
+      .topbar-inner, .container { padding-left: 14px; padding-right: 14px; }
+      .hero { padding: 20px; }
+      .hero-stat { width: 100%; text-align: left; }
+      .card { padding: 16px; }
+    }
+
+    /* ===== SCROLL PROGRESS BAR ===== */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, #10b981, #0d9488, #f59e0b);
+      z-index: 120;
+      transition: width 0.08s linear;
+      pointer-events: none;
+    }
+
+    /* ===== PARALLAX HERO & FLOATING ORBS ===== */
+    .hero {
+      will-change: transform;
+      transform-style: preserve-3d;
+    }
+    .parallax-orb {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      will-change: transform;
+      transition: transform 0.12s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    .parallax-orb.orb-1 {
+      width: 240px; height: 240px;
+      right: -50px; top: -70px;
+      background: radial-gradient(circle, rgba(52,211,153,0.34) 0%, transparent 70%);
+    }
+    .parallax-orb.orb-2 {
+      width: 180px; height: 180px;
+      left: 18%; bottom: -90px;
+      background: radial-gradient(circle, rgba(45,212,191,0.22) 0%, transparent 70%);
+    }
+    .parallax-orb.orb-3 {
+      width: 130px; height: 130px;
+      right: 26%; top: 10px;
+      background: radial-gradient(circle, rgba(251,191,36,0.18) 0%, transparent 70%);
+    }
+    .hero-bg-pattern {
+      position: absolute;
+      inset: -20px;
+      background-image: radial-gradient(rgba(255,255,255,0.11) 1px, transparent 1px);
+      background-size: 26px 26px;
+      pointer-events: none;
+      will-change: transform;
+    }
+    .hero-left, .hero-stat {
+      position: relative;
+      z-index: 2;
+      will-change: transform;
+    }
+
+    /* Global subtle parallax background blobs */
+    .bg-parallax-layer {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .bg-blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(60px);
+      opacity: 0.45;
+      will-change: transform;
+    }
+    .bg-blob.b1 {
+      width: 380px; height: 380px;
+      top: 120px; left: -120px;
+      background: rgba(16, 185, 129, 0.16);
+    }
+    .bg-blob.b2 {
+      width: 420px; height: 420px;
+      top: 420px; right: -140px;
+      background: rgba(13, 148, 136, 0.14);
+    }
+    [data-theme="dark"] .bg-blob { opacity: 0.25; }
+
+    /* ===== HORIZONTAL SCROLL STRIP (SNAP CAROUSEL) ===== */
+    .hscroll-section {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .hscroll-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .hscroll-header h3 {
+      font-size: 0.96rem;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+    }
+    .hscroll-header p {
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+    .hscroll-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .hscroll-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      box-shadow: var(--shadow-xs);
+      transition: all 0.18s ease;
+    }
+    .hscroll-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-1px);
+    }
+    .hscroll-viewport {
+      position: relative;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+      padding: 6px 2px 14px;
+      scrollbar-width: thin;
+      scrollbar-color: var(--accent) var(--surface-3);
+      cursor: grab;
+    }
+    .hscroll-viewport:active { cursor: grabbing; }
+    .hscroll-viewport::-webkit-scrollbar { height: 7px; }
+    .hscroll-viewport::-webkit-scrollbar-track { background: var(--surface-3); border-radius: 999px; }
+    .hscroll-viewport::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 999px; }
+    .hscroll-track {
+      display: flex;
+      gap: 14px;
+      width: max-content;
+    }
+    .h-crop-card {
+      scroll-snap-align: start;
+      width: 225px;
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: var(--shadow-xs);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      user-select: none;
+    }
+    .h-crop-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--accent);
+    }
+    .h-crop-card.active {
+      border-color: var(--accent);
+      background: linear-gradient(160deg, var(--surface) 0%, var(--accent-soft) 100%);
+      box-shadow: var(--shadow-hover);
+    }
+    .h-crop-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+    .h-crop-rank {
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--surface-3);
+      color: var(--text-2);
+    }
+    .h-crop-card.active .h-crop-rank {
+      background: var(--accent);
+      color: #fff;
+    }
+    .h-crop-cat {
+      font-size: 0.67rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .h-crop-name {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.015em;
+    }
+    .h-crop-val {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--accent-text);
+      font-variant-numeric: tabular-nums;
+    }
+    .h-crop-meta {
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-top: auto;
+    }
+    .h-crop-bar {
+      height: 5px;
+      border-radius: 999px;
+      background: var(--surface-3);
+      overflow: hidden;
+    }
+    .h-crop-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--grad-primary);
+    }
+
+    /* Reveal on scroll */
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1), transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal-on-scroll.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+  </style>
+</head>
+<body>
+  <div class="scroll-progress" id="scrollProgress"></div>
+  <div class="bg-parallax-layer" aria-hidden="true">
+    <div class="bg-blob b1" id="bgBlob1"></div>
+    <div class="bg-blob b2" id="bgBlob2"></div>
+  </div>
+  <!-- TOP APP BAR -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand" id="brandHome" title="Kembali ke Ringkasan">
+        <div class="brand-logo">🌿</div>
+        <div class="brand-text">
+          <h1>Biofarmaka Insight Hub</h1>
+          <p>Statistik &amp; Panduan Publik Indonesia • 2021–2025</p>
+        </div>
+      </div>
+
+      <div class="nav-wrap">
+        <nav class="nav-tabs" id="navTabs" role="tablist">
+          <button class="tab-btn active" data-tab="ringkasan" role="tab">📊 Ringkasan</button>
+          <button class="tab-btn" data-tab="insight" role="tab">💡 Insight</button>
+          <button class="tab-btn" data-tab="masyarakat" role="tab">🤝 UMKM &amp; Publik</button>
+          <button class="tab-btn" data-tab="provinsi" role="tab">🏆 Peringkat</button>
+          <button class="tab-btn" data-tab="tabel" role="tab">📋 Tabel</button>
+        </nav>
+        <button class="icon-btn" id="themeToggle" title="Ganti Mode Gelap/Terang" aria-label="Ganti Tema">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- GLOBAL FILTER BAR -->
+    <section class="filter-bar" aria-label="Filter Global">
+      <div class="filter-group">
+        <span class="filter-label">Tahun</span>
+        <div class="year-pills" id="yearFilters">
+          <button class="pill" data-year="2021">2021</button>
+          <button class="pill" data-year="2022">2022</button>
+          <button class="pill" data-year="2023">2023</button>
+          <button class="pill" data-year="2024">2024</button>
+          <button class="pill active" data-year="2025">2025</button>
+        </div>
+      </div>
+      <div class="filter-group">
+        <span class="filter-label">Komoditas</span>
+        <select id="cropFilter" class="select-styled" aria-label="Pilih Komoditas">
+          <option value="ALL">Semua Jenis Tanaman (16)</option>
+        </select>
+        <button class="reset-link" id="resetFiltersBtn" title="Reset ke tahun 2025 & semua tanaman">↺ Reset</button>
+      </div>
+    </section>
+
+    <!-- TAB 1: RINGKASAN -->
+    <section class="tab-panel active" id="tab-ringkasan">
+      <div class="hero" id="parallaxHero">
+        <div class="hero-bg-pattern" id="heroBgPattern" aria-hidden="true"></div>
+        <div class="parallax-orb orb-1" id="heroOrb1" aria-hidden="true"></div>
+        <div class="parallax-orb orb-2" id="heroOrb2" aria-hidden="true"></div>
+        <div class="parallax-orb orb-3" id="heroOrb3" aria-hidden="true"></div>
+        <div class="hero-left">
+          <div class="hero-eyebrow" id="heroEyebrow">📅 Laporan Tahun 2025</div>
+          <h2 id="heroTitle">Sorotan Produksi Biofarmaka Nasional</h2>
+          <p id="heroDesc">Memuat ringkasan statistik...</p>
+        </div>
+        <div class="hero-stat">
+          <span>Total Produksi Nasional</span>
+          <strong id="heroVal">-</strong>
+          <small id="heroTon">-</small>
+        </div>
+      </div>
+
+      <!-- HORIZONTAL SCROLL: SOROTAN 16 KOMODITAS -->
+      <div class="hscroll-section reveal-on-scroll visible">
+        <div class="hscroll-header">
+          <div>
+            <h3>↔️ Jelajah Komoditas Biofarmaka (Horizontal Scroll)</h3>
+            <p>Geser ke samping atau klik kartu untuk memfilter dashboard secara instan</p>
+          </div>
+          <div class="hscroll-controls">
+            <button class="hscroll-btn" id="hscrollLeft" title="Geser Kiri" aria-label="Geser Kiri">←</button>
+            <button class="hscroll-btn" id="hscrollRight" title="Geser Kanan" aria-label="Geser Kanan">→</button>
+          </div>
+        </div>
+        <div class="hscroll-viewport" id="hscrollViewport">
+          <div class="hscroll-track" id="hscrollTrack"></div>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="kpi-head">
+            <div class="kpi-icon green">⚖️</div>
+            <span class="kpi-badge" id="kpiYoYBadge">-</span>
+          </div>
+          <div>
+            <div class="kpi-title">Total Produksi (<span id="kpiYearTag">2025</span>)</div>
+            <div class="kpi-value" id="kpiTotal">-</div>
+            <div class="kpi-foot" id="kpiTotalSub">-</div>
+          </div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-head">
+            <div class="kpi-icon teal">🏅</div>
+            <span class="kpi-badge up" id="kpiTopProvPct">-</span>
+          </div>
+          <div>
+            <div class="kpi-title">Provinsi Tertinggi</div>
+            <div class="kpi-value" id="kpiTopProv" style="font-size:1.3rem;">-</div>
+            <div class="kpi-foot" id="kpiTopProvSub">-</div>
+          </div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-head">
+            <div class="kpi-icon amber">🌱</div>
+            <span class="kpi-badge" id="kpiTopCropPct">-</span>
+          </div>
+          <div>
+            <div class="kpi-title">Komoditas Dominan</div>
+            <div class="kpi-value" id="kpiTopCrop" style="font-size:1.3rem;">-</div>
+            <div class="kpi-foot" id="kpiTopCropSub">-</div>
+          </div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-head">
+            <div class="kpi-icon blue">🗺️</div>
+            <span class="kpi-badge" id="kpiProvActive">-</span>
+          </div>
+          <div>
+            <div class="kpi-title">Porsi Pulau Jawa</div>
+            <div class="kpi-value" id="kpiJavaShare">-</div>
+            <div class="kpi-foot">Dari total produksi nasional</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2 reveal-on-scroll">
+        <div class="card">
+          <div class="card-head">
+            <div><h3>Tren Produksi Nasional (2021–2025)</h3><p id="trendSub">-</p></div>
+          </div>
+          <div class="chart-box"><canvas id="trendChart"></canvas></div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <div><h3>Top 8 Jenis Tanaman Biofarmaka</h3><p id="cropChartSub">-</p></div>
+          </div>
+          <div class="chart-box"><canvas id="cropChart"></canvas></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: INSIGHT -->
+    <section class="tab-panel" id="tab-insight">
+      <div class="insight-grid reveal-on-scroll">
+        <div class="ins-card red">
+          <span class="ins-tag">Tren 5 Tahun</span>
+          <h4>Produksi Nasional Turun -16,8%</h4>
+          <p>Total nasional bergerak dari <b>899,5 Jt Kg</b> (2021) menjadi <b>748,8 Jt Kg</b> (2025). Penurunan terdalam terjadi pada <b>Jahe (-45,0%)</b> dan <b>Sambiloto (-83,6%)</b>.</p>
+        </div>
+        <div class="ins-card">
+          <span class="ins-tag">Bintang Pertumbuhan</span>
+          <h4>Jeruk Nipis, Serai &amp; Kapulaga Naik</h4>
+          <p>Di tengah tren penurunan, <b>Jeruk Nipis melonjak +73,7%</b>, <b>Serai naik +35,3%</b>, dan <b>Kapulaga naik +23,3%</b> dibanding tahun 2021.</p>
+        </div>
+        <div class="ins-card blue">
+          <span class="ins-tag">Konsentrasi Wilayah</span>
+          <h4>73,7% Terpusat di Pulau Jawa</h4>
+          <p>Pada 2025, provinsi di Pulau Jawa menyumbang <b>552,0 Jt Kg</b> dari total nasional. Jawa Barat (241,2 Jt Kg) &amp; Jawa Timur (183,6 Jt Kg) memimpin.</p>
+        </div>
+        <div class="ins-card amber">
+          <span class="ins-tag">Sentra Tunggal</span>
+          <h4>Dominasi Daerah Sangat Tinggi</h4>
+          <p><b>Temulawak:</b> 88,1% dari Jawa Timur.<br><b>Kapulaga:</b> 71,9% dari Jawa Barat.<br><b>Lidah Buaya:</b> 51,5% dari Kalimantan Barat.</p>
+        </div>
+      </div>
+
+      <div class="grid-equal reveal-on-scroll">
+        <div class="card">
+          <div class="card-head">
+            <div><h3>Pertumbuhan Komoditas (2021 vs 2025)</h3><p>Persentase perubahan volume produksi nasional</p></div>
+          </div>
+          <div class="chart-box-tall"><canvas id="growthChart"></canvas></div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <div><h3>Juara Daerah Per Komoditas</h3><p id="champSub">Provinsi penyumbang terbesar tahun 2025</p></div>
+          </div>
+          <div class="table-wrap" style="max-height:400px; overflow-y:auto;">
+            <table>
+              <thead><tr><th>Komoditas</th><th>Provinsi #1</th><th class="num">Produksi (Kg)</th><th class="num">Porsi</th></tr></thead>
+              <tbody id="champTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: UMKM & PUBLIK -->
+    <section class="tab-panel" id="tab-masyarakat">
+      <div class="grid-equal reveal-on-scroll">
+        <div class="card">
+          <div class="card-head">
+            <div><h3>🔍 Pencari Pemasok Bahan Baku</h3><p>Temukan 3 sentra pasokan terbesar untuk usaha jamu / herbal</p></div>
+          </div>
+          <select id="supplierCrop" class="select-styled" style="width:100%;"></select>
+          <div id="supplierResult" class="rank-list"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div><h3>🗺️ Cek Potensi Daerah Anda</h3><p>Lihat 3 komoditas unggulan di provinsi pilihan Anda</p></div>
+          </div>
+          <select id="myProvSelect" class="select-styled" style="width:100%;"></select>
+          <div id="myProvResult" class="rank-list"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div><h3>🌿 Panduan Manfaat &amp; Ide Olahan Herbal</h3><p>Saring berdasarkan kategori tanaman atau cari kata kunci</p></div>
+          <input type="text" id="benefitSearch" class="input-styled" style="min-width:220px;" placeholder="Cari manfaat / tanaman..." />
+        </div>
+        <div class="chip-row" id="benefitCats"></div>
+        <div class="benefit-grid" id="benefitCards"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: PERINGKAT PROVINSI -->
+    <section class="tab-panel" id="tab-provinsi">
+      <div class="card">
+        <div class="card-head">
+          <div><h3>Top 12 Provinsi Penghasil Terbesar</h3><p id="provChartSub">-</p></div>
+        </div>
+        <div class="chart-box-tall"><canvas id="provChart"></canvas></div>
+      </div>
+    </section>
+
+    <!-- TAB 5: TABEL DATA -->
+    <section class="tab-panel" id="tab-tabel">
+      <div class="card">
+        <div class="card-head">
+          <div><h3>Tabel Data Produksi Per Provinsi</h3><p id="tableMeta">Klik judul kolom untuk mengurutkan (satuan: Kilogram / Kg)</p></div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+            <input type="text" id="tableSearch" class="input-styled" style="min-width:220px;" placeholder="Cari nama provinsi..." />
+            <button class="btn-primary" id="exportCsvBtn">⬇ Unduh CSV</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead id="tableHead"></thead>
+            <tbody id="tableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      Sumber Data: Produksi Tanaman Biofarmaka Menurut Provinsi dan Jenis Tanaman (2021–2025) • Satuan: Kilogram (Kg)
+    </footer>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const CROPS = ["Jahe", "Kapulaga", "Keji Beling", "Kencur", "Kunyit", "Laos/Lengkuas", "Lempuyang", "Lidah Buaya", "Mahkota Dewa", "Mengkudu/Pace", "Sambiloto", "Temuireng", "Temukunci", "Temulawak", "Jeruk Nipis", "Serai"];
+    const RAW = {"2021":[{"prov":"Aceh","vals":[2327504,5338,0,271305,1246598,612026,154,680,14184,19250,0,0,0,17418,566709,380596],"total":5461762},{"prov":"Sumatera Utara","vals":[52245300,3170737,0,1345654,14114104,1099804,40779,8946,80766,47568,5830,4412,1362,180468,929329,4456500],"total":77731559},{"prov":"Sumatera Barat","vals":[13772833,3150983,0,1195254,4354848,3589529,2957,4397,85200,25078,4421,3345,496,132735,4760797,3093693],"total":34176566},{"prov":"Riau","vals":[1327441,1802,0,1249820,1144591,596679,105736,18065,95501,53409,13222,18283,13056,91721,292165,1788708],"total":6810199},{"prov":"Jambi","vals":[2813725,18705,0,215273,719965,712901,11618,4056,45938,207213,1083,15095,13258,33167,372660,453745],"total":5638402},{"prov":"Sumatera Selatan","vals":[1868042,5149,0,913895,1741904,1183599,20115,29549,130951,34256,28292,28907,35096,74418,288715,607997],"total":6990885},{"prov":"Bengkulu","vals":[16173807,23614,0,1730560,6313750,2979195,26284,16142,11336,5017,110,1383,309,19588,70280,348116],"total":27719491},{"prov":"Lampung","vals":[4085442,23913,0,5757467,942425,918785,181999,41317,343504,279431,25166,110332,91803,243310,305000,788867],"total":14138761},{"prov":"Kepulauan Bangka Belitung","vals":[721573,49,0,647319,846065,1011835,14480,2100,90,1175,52,5000,150,23995,140932,615455],"total":4030270},{"prov":"Kepulauan Riau","vals":[22960,30,0,9202,26378,72796,3248,239,3570,39,129,1717,2052,1933,75300,78268],"total":297861},{"prov":"DKI Jakarta","vals":[1632,40,0,333,600,1657,20,4129,6014,2111,589,50,150,308,5,0],"total":17638},{"prov":"Jawa Barat","vals":[43833254,89100606,0,9791218,20047217,19385851,1197281,130279,1182062,926251,20167,21558,330226,89692,1117830,7625059],"total":194798551},{"prov":"Jawa Tengah","vals":[39087220,26567610,0,15612280,20272747,13035571,958748,79137,688877,631466,106573,1134815,431762,5512125,1895248,4884043],"total":130898222},{"prov":"DI Yogyakarta","vals":[5120703,456812,0,1874687,3374060,1225027,585421,475516,152799,163523,43670,766561,281240,1485949,79971,246800],"total":16332739},{"prov":"Jawa Timur","vals":[27595251,2141407,0,3573890,82988205,16303036,5096901,495910,760670,6097980,974626,4163118,1139560,23111308,13103964,1972175],"total":189518001},{"prov":"Banten","vals":[1926635,76704,0,1748971,667836,2635336,37451,1556,64578,51692,3549,7329,60235,24867,13356,86412],"total":7406507},{"prov":"Bali","vals":[2903556,0,0,665072,5228218,217370,500,1663,1260,1160,14,4,14739,7098,3975,63],"total":9044692},{"prov":"Nusa Tenggara Barat","vals":[932036,1200,0,59277,1401294,897798,41435,5156,10849,12413,730,3175,60683,51779,55327,44841],"total":3577993},{"prov":"Nusa Tenggara Timur","vals":[1625741,1173,0,216059,1366902,1013628,8093,10139,40436,17411,9759,69400,68638,201860,156843,1406947],"total":6213029},{"prov":"Kalimantan Barat","vals":[2772531,5713,0,335730,816783,447500,14129,14224207,179656,164605,2128,21707,12070,65835,393988,766307],"total":20222889},{"prov":"Kalimantan Tengah","vals":[592731,3936,0,110430,220943,339305,31165,1432,57320,57700,34,5681,1263,18012,97365,215958],"total":1753275},{"prov":"Kalimantan Selatan","vals":[7139996,0,0,5550994,2162178,913078,1744,277,1256,1626,0,112,167000,390023,191168,76181],"total":16595633},{"prov":"Kalimantan Timur","vals":[2441371,6269,0,136080,525390,274326,6864,63066,261966,321142,3756,80839,67811,75920,1521441,806270],"total":6592511},{"prov":"Kalimantan Utara","vals":[657717,0,0,47549,134099,1691682,1193,7189,198,16859,7,6904,1758,54788,710516,565369],"total":3895828},{"prov":"Sulawesi Utara","vals":[1547914,407,0,12745,406292,97725,2,7738,3736,1436,26814,0,0,50774,2670,39351],"total":2197604},{"prov":"Sulawesi Tengah","vals":[643341,176,0,511939,372073,306776,1623,4244,45395,13868,4496,4251,1648,34049,2946105,761922],"total":5651906},{"prov":"Sulawesi Selatan","vals":[60793383,1277,0,251133,9808610,3293700,13140,3971,18595,2104,8063,773,366,45182,2845707,931483],"total":78017487},{"prov":"Sulawesi Tenggara","vals":[922195,329,0,16626,107851,196032,4545,2436,31819,7056,2207,14955,765,32774,223497,378790],"total":1941877},{"prov":"Gorontalo","vals":[15801,0,0,2813,12085,0,0,0,0,0,0,0,0,0,0,0],"total":30699},{"prov":"Sulawesi Barat","vals":[144894,414,0,67822,123638,99144,8810,0,0,5320,1925,0,0,4576,8283,31550],"total":496376},{"prov":"Maluku","vals":[665819,580,0,57435,362287,257758,1637,1410,24072,11,40,2679,1250,987,57507,158047],"total":1591519},{"prov":"Maluku Utara","vals":[10202830,0,0,329600,2106441,1176955,0,22000,10200,372000,640200,17404,0,155364,82788,2349188],"total":17464970},{"prov":"Papua Barat","vals":[203323,19,0,64764,807076,74862,1298,2369,11360,8143,690,470,783,36728,197204,403764],"total":1812853},{"prov":"Papua","vals":[113016,810,0,35413,62437,84069,9319,10666,82396,12178,2027,8876,2992,13280,4340,6920],"total":448739}],"2022":[{"prov":"Aceh","vals":[2769195,9689,0,169916,1039869,491312,26569,109,1940,4703,0,0,0,724,548654,736727],"total":5799407},{"prov":"Sumatera Utara","vals":[31250115,1770581,0,1174808,7952238,893906,21393,5379,61875,11434,7094,2806,1832,37462,570175,3396857],"total":47157955},{"prov":"Sumatera Barat","vals":[7213111,1613590,0,591037,3983213,2327641,5430,5619,47920,47694,1472,1622,530,36086,3225298,3027924],"total":22128187},{"prov":"Riau","vals":[2175788,12213,0,820610,2169237,779474,1412946,65252,437374,307598,44557,17217,10697,209589,893003,1583547],"total":10939102},{"prov":"Jambi","vals":[2553195,69406,0,264647,697239,787701,9536,4044,41399,1241073,1038,10855,7614,25844,287472,756209],"total":6757272},{"prov":"Sumatera Selatan","vals":[2062736,87187,0,1526659,1508873,1323744,10963,33346,80658,44429,19444,57530,18080,73876,966223,1025717],"total":8839465},{"prov":"Bengkulu","vals":[16703709,43787,0,1449968,5557880,1833805,28544,20647,38173,1468,2414,1814,609,33666,30215,746499],"total":26493198},{"prov":"Lampung","vals":[3826072,73066,0,5413628,1043983,1124748,108875,150694,386972,90883,21830,108066,67504,210221,586483,1097276],"total":14310301},{"prov":"Kepulauan Bangka Belitung","vals":[650686,338,0,383800,490096,714654,3850,2300,90,4500,188,0,0,4982,146936,435595],"total":2838015},{"prov":"Kepulauan Riau","vals":[35157,0,0,9596,29147,66290,545,417,1280,480,600,0,0,1330,92835,176784],"total":414461},{"prov":"DKI Jakarta","vals":[1377,0,0,392,560,1000,8,3135,4008,896,333,25,50,140,250,150],"total":12324},{"prov":"Jawa Barat","vals":[54741570,79814585,0,13369813,13999087,17984286,107798,240828,341741,575720,8823,18862,294993,119970,3500599,20289268],"total":205407943},{"prov":"Jawa Tengah","vals":[45309562,35724111,0,14777968,22909561,14479924,907798,30089,455505,259903,166959,936241,329964,4251573,3514693,5736139],"total":149789990},{"prov":"DI Yogyakarta","vals":[4969766,541152,0,2675173,3287539,1222612,589724,800280,117463,77982,51158,754737,294826,1453450,116322,339843],"total":17292027},{"prov":"Jawa Timur","vals":[31456739,8688690,0,2840700,102772963,8639144,3784797,388034,2478857,1795143,1348409,2977873,1013761,20816841,25175418,3755327],"total":217932696},{"prov":"Banten","vals":[2678077,108368,0,1664607,821776,3210934,54156,21170,46790,25837,4463,973,14512,31985,103015,481020],"total":9267683},{"prov":"Bali","vals":[5757638,0,0,353391,6466018,353042,0,3816,0,2106,7,4,13323,13784,7315,38840],"total":13009284},{"prov":"Nusa Tenggara Barat","vals":[2138322,76889,0,352871,1390452,837989,23792,7391,6216,15730,315,2743,102606,56825,70105,394548],"total":5476794},{"prov":"Nusa Tenggara Timur","vals":[1463421,414,0,159558,1072882,953754,4,3126,75486,8869,4929,6813,4304,148163,626317,1073234],"total":5601274},{"prov":"Kalimantan Barat","vals":[3805897,10435,0,274863,756263,492400,25172,2525493,386297,146502,972,37637,20381,50823,483117,1383755],"total":10400007},{"prov":"Kalimantan Tengah","vals":[637917,670,0,121373,217295,323853,8913,3972,105844,33842,0,5882,652,18062,331590,390254],"total":2200119},{"prov":"Kalimantan Selatan","vals":[4083940,0,0,2794624,2273520,927814,1320,250,2897,1104,15,154,120000,151095,173314,46132],"total":10576179},{"prov":"Kalimantan Timur","vals":[1140389,8332,0,129305,219214,294401,6205,52684,466807,355501,2800,65162,62746,50173,1948323,969635],"total":5771677},{"prov":"Kalimantan Utara","vals":[653066,2233,0,52534,180661,739134,5038,5850,0,19460,0,8675,2100,40285,823113,746044],"total":3278193},{"prov":"Sulawesi Utara","vals":[2036404,6027,0,8456,492677,75846,0,2016,0,452,13,0,0,25799,20947,429956],"total":3098593},{"prov":"Sulawesi Tengah","vals":[1201645,7215,0,344840,616584,513883,13996,4528,181322,53344,4347,11380,5418,99474,2143716,849891],"total":6051583},{"prov":"Sulawesi Selatan","vals":[10464984,23,0,232415,11769811,3059302,27878,2778,15106,7349,19097,302,327,37275,4436551,3069175],"total":33142373},{"prov":"Sulawesi Tenggara","vals":[332246,1006,0,69072,103856,156949,2012,2193,29256,11522,2999,13874,6943,21610,560989,388399],"total":1702926},{"prov":"Gorontalo","vals":[18557,0,0,812,18821,0,0,0,0,0,0,0,0,0,0,20],"total":38210},{"prov":"Sulawesi Barat","vals":[229090,198,0,43935,109786,78336,15383,0,0,5808,1630,0,0,2257,51585,42190],"total":580198},{"prov":"Maluku","vals":[504590,0,0,129462,381061,360986,1634,4500,0,0,0,12,0,203,177579,223634],"total":1783661},{"prov":"Maluku Utara","vals":[4426649,0,0,225546,1913055,1163088,0,0,0,0,31125,0,0,43560,1671900,1518024],"total":10992947},{"prov":"Papua Barat","vals":[93775,270,0,39312,229382,63104,2460,3124,2143,4224,497,1386,1542,21389,172910,644984],"total":1280502},{"prov":"Papua","vals":[70102,564,0,11534,24971,37615,12869,3564,110670,7296,4282,9104,2728,11186,0,10],"total":306495}],"2023":[{"prov":"Aceh","vals":[4345136,4068,0,91805,2384875,776506,6,540,1438,4331,0,90,0,13339,388414,561391],"total":8571939},{"prov":"Sumatera Utara","vals":[16637643,2759164,0,1500313,3594877,931247,27752,5479,37407,9007,3288,1847,2493,27180,418848,4486007],"total":30442552},{"prov":"Sumatera Barat","vals":[5473718,1872172,0,190612,2260163,1240713,11997,2577,40845,30523,916,204,125,8804,1902401,821993],"total":13857763},{"prov":"Riau","vals":[1070335,8752,0,722104,1414919,1189048,161093,20705,212800,35487,24838,12297,10175,610079,1644637,2249462],"total":9386731},{"prov":"Jambi","vals":[2508430,8536,0,128105,623398,694404,14779,7114,45246,886689,1690,12834,9201,29472,194417,1036152],"total":6200467},{"prov":"Sumatera Selatan","vals":[2241128,59730,0,1463757,1472517,2644358,11655,115335,157450,34392,44973,100510,48010,225682,333726,2397090],"total":11350313},{"prov":"Bengkulu","vals":[16879563,43249,0,669497,5458374,1533213,6028,29723,2780,1510,1069,8196,888,17838,354772,464754],"total":25471454},{"prov":"Lampung","vals":[2825270,246620,0,6042319,1479313,1183187,106751,76097,391531,140972,18570,76444,39485,196860,345345,2136402],"total":15305166},{"prov":"Kepulauan Bangka Belitung","vals":[762841,2310,0,491764,660763,1023903,0,0,0,0,0,0,0,36090,545823,532337],"total":4055831},{"prov":"Kepulauan Riau","vals":[39340,0,0,8599,29401,63575,176,172,1296,1304,995,0,0,1542,60102,172073],"total":378575},{"prov":"DKI Jakarta","vals":[1937,0,0,443,939,1725,33,5743,14540,2012,813,28,48,114,460,213],"total":29048},{"prov":"Jawa Barat","vals":[39976740,75387335,0,15248833,22447402,15967432,152777,264898,221068,1005409,28898,34641,1143424,195067,4944033,7615985],"total":184633942},{"prov":"Jawa Tengah","vals":[33302216,34545990,0,9895354,20568314,9349170,583636,63479,308778,228355,72498,745644,293373,3022592,4328636,5265770],"total":122573805},{"prov":"DI Yogyakarta","vals":[4821591,905036,0,2697539,3539394,1161345,561783,851232,96305,74764,67154,573138,296981,1569671,147649,498736],"total":17862318},{"prov":"Jawa Timur","vals":[29162669,6080973,0,3190427,113283709,9732999,1760233,187236,1964942,1304654,400401,2194243,981397,17320203,23702344,4846523],"total":216112953},{"prov":"Banten","vals":[793604,85636,0,217419,310674,772868,94883,3761,28932,8041,3941,330,8342,3228,279292,440562],"total":3051513},{"prov":"Bali","vals":[8340720,48,0,499233,2221772,671614,0,2038,0,1078,2,0,4,6299,2658,57305],"total":11802771},{"prov":"Nusa Tenggara Barat","vals":[2383397,178316,0,153614,530302,395903,14594,8957,7023,10268,209,3340,8456,104189,110445,134830],"total":4043843},{"prov":"Nusa Tenggara Timur","vals":[1384763,750,0,106600,1243534,692058,289,1431,28310,2788,2138,1975,1299,210264,735864,742238],"total":5154301},{"prov":"Kalimantan Barat","vals":[5162851,14500,0,410186,1269217,507741,16283,2324114,705280,144992,553,38901,62924,101719,461656,1256956],"total":12477873},{"prov":"Kalimantan Tengah","vals":[452657,421,0,118032,264465,306180,13686,1548,44390,6174,291,10177,724,23353,194401,367423],"total":1803922},{"prov":"Kalimantan Selatan","vals":[3153927,249,0,2463810,1525833,618517,225,10,2688,52,12,0,155000,237771,236676,47247],"total":8442017},{"prov":"Kalimantan Timur","vals":[539284,6009,0,44118,125183,197238,3294,19285,166912,165362,1053,34480,2577,27154,1777881,717056],"total":3826886},{"prov":"Kalimantan Utara","vals":[762686,15,0,142095,267431,1197173,57257,1940,0,1040,0,50727,49446,43952,618309,957127],"total":4149198},{"prov":"Sulawesi Utara","vals":[1432905,13,0,3745,450603,70394,0,427,300,33,2,0,0,16191,21791,422703],"total":2419107},{"prov":"Sulawesi Tengah","vals":[1080228,56090,0,461321,745370,301419,6597,34286,111752,36571,5507,7391,3114,114087,1985518,1012312],"total":5961563},{"prov":"Sulawesi Selatan","vals":[8311368,535,0,225758,14546000,3099114,28165,2910,13221,8026,2585,333,455,61859,4074984,5000852],"total":35376165},{"prov":"Sulawesi Tenggara","vals":[1014742,5497,0,210670,279362,341764,3590,2307,50695,13623,4643,5539,4979,37917,1458401,1043907],"total":4477636},{"prov":"Gorontalo","vals":[25556,0,0,548,16723,20,0,0,0,0,0,225,0,432,150,2079],"total":45733},{"prov":"Sulawesi Barat","vals":[84507,96,0,32756,94810,83380,16292,0,0,4510,1722,10,0,295,85514,146385],"total":550277},{"prov":"Maluku","vals":[890873,87765,0,306397,790069,294478,7700,2825,6192,15,1214,6000,1600,1524,815707,2847996],"total":6060355},{"prov":"Maluku Utara","vals":[2719584,0,0,87132,1499445,1021490,0,2276,5596,96,12450,7,0,32375,759874,1553723],"total":7694048},{"prov":"Papua Barat","vals":[59816,0,0,24099,164764,49379,1986,1650,0,1168,359,592,415,14366,66852,243988],"total":629434},{"prov":"Papua Barat Daya","vals":[12757,0,0,7250,18302,2897,0,500,0,0,95,0,0,2950,3760,7093],"total":55604},{"prov":"Papua","vals":[214446,0,0,32580,70265,68304,4128,1400,106800,5360,5243,5269,1550,11520,364353,9179],"total":900397},{"prov":"Papua Selatan","vals":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"total":0},{"prov":"Papua Tengah","vals":[1828,230,0,1556,1867,2196,1342,290,10080,221,228,837,360,949,0,0],"total":21984},{"prov":"Papua Pegunungan","vals":[2281,0,0,0,1734,2176,0,0,0,0,0,0,0,0,11693,4973],"total":22857}],"2024":[{"prov":"Aceh","vals":[3100934,119720,0,47407,1338127,809601,0,2772,6311,1740,2,5,0,5775,259961,883911],"total":6576266},{"prov":"Sumatera Utara","vals":[11167258,2047954,0,813166,4551901,1068672,7906,6427,32801,11072,2523,1457,4436,14722,873844,3929647],"total":24533786},{"prov":"Sumatera Barat","vals":[4559711,1982703,0,121294,1939146,1535742,2529,15741,53134,28880,634,988,500,16999,2630589,697519],"total":13586109},{"prov":"Riau","vals":[1023760,24328,0,584908,564872,1529266,404871,26924,664403,30741,13461,8480,7612,276581,2221805,4381187],"total":11763199},{"prov":"Jambi","vals":[2197490,5074,0,169577,613303,837974,16811,3406,37683,398055,1478,19646,13844,24369,213191,1384179],"total":5936080},{"prov":"Sumatera Selatan","vals":[2249096,8505,0,1697313,1673159,2781927,10843,32264,61643,27169,13344,32469,20146,64616,181630,1280649],"total":10134773},{"prov":"Bengkulu","vals":[20216217,65987,0,690627,5794202,1729757,3856,19728,6438,1078,688,3301,200,10866,99456,562951],"total":29205352},{"prov":"Lampung","vals":[3006568,138547,0,6256762,871254,777733,63146,74841,79615,71848,11692,80325,68514,162585,333215,887969],"total":12884614},{"prov":"Kepulauan Bangka Belitung","vals":[362789,245,0,263558,348417,402957,0,0,0,0,0,0,0,29205,560728,643934],"total":2611833},{"prov":"Kepulauan Riau","vals":[25186,0,0,14303,26730,78921,714,5,3012,5570,1971,150,223,2260,71443,195029],"total":425517},{"prov":"DKI Jakarta","vals":[1284,2,0,391,522,1131,40,4553,5521,2635,670,23,32,70,1405,471],"total":18750},{"prov":"Jawa Barat","vals":[48774309,89945587,0,15079000,27728801,29599607,46435,178237,206842,609361,21083,9067,1479626,222489,3558661,9146681],"total":226605786},{"prov":"Jawa Tengah","vals":[28644043,27528267,0,7979213,25186062,10385087,465650,81580,219183,307464,104598,852137,284089,1401545,5311845,4357086],"total":113107849},{"prov":"DI Yogyakarta","vals":[4959336,185319,0,2698744,4046392,1119918,536785,775649,120946,71710,67018,686320,312464,1642911,438004,693889],"total":18355405},{"prov":"Jawa Timur","vals":[28760163,5421615,0,3799612,78000636,12385411,1170840,64237,956923,934541,127958,2653969,1410776,14395326,28379935,4530553],"total":182992495},{"prov":"Banten","vals":[1332872,214663,0,628950,582340,462114,129149,1552,18378,28604,1145,10118,705,11758,1539041,238742],"total":5200131},{"prov":"Bali","vals":[2126287,42,0,489609,1491750,99115,34,35207,0,1761,0,0,2,3728,2919,56990],"total":4307444},{"prov":"Nusa Tenggara Barat","vals":[1101250,221977,0,32122,1397840,343296,7546,8859,5458,6474,130,2066,74195,28646,95563,279774],"total":3605196},{"prov":"Nusa Tenggara Timur","vals":[1501738,4,0,135366,934954,872110,0,1048,5487,622,1222,4010,3199,130046,825908,1045198],"total":5460912},{"prov":"Kalimantan Barat","vals":[4872608,8063,0,437193,886656,711111,21952,2351619,648299,113810,551,63085,53622,92913,475088,1478601],"total":12215171},{"prov":"Kalimantan Tengah","vals":[307967,479,0,79809,218511,235257,8093,1181,34620,4379,181,8888,646,16106,239833,325046],"total":1480996},{"prov":"Kalimantan Selatan","vals":[1967758,1785,0,1133320,1015184,334475,184,813,4709,346,5,60,61000,127780,420340,105877],"total":5173636},{"prov":"Kalimantan Timur","vals":[422888,1760,0,79795,197891,229292,2623,4832,61823,60912,482,20061,4806,45252,2424904,1319321],"total":4876642},{"prov":"Kalimantan Utara","vals":[1183947,16,0,252391,501704,1174835,61773,1507,0,15490,0,54330,47750,74023,1055221,1543546],"total":5966533},{"prov":"Sulawesi Utara","vals":[1183249,3,0,14447,421226,200773,6,3446,722,116,275,0,0,104846,54910,1100364],"total":3084383},{"prov":"Sulawesi Tengah","vals":[789363,130,0,352037,470317,397235,5831,28010,136022,34163,6815,14343,582,84595,895776,870108],"total":4085327},{"prov":"Sulawesi Selatan","vals":[9970489,1463,0,225089,13259607,2824631,22510,2592,9425,6958,4363,301,448,70221,3523656,3782743],"total":33704496},{"prov":"Sulawesi Tenggara","vals":[1046329,1330,0,174375,262405,188229,1428,1390,21336,7907,2851,11164,1330,65519,687261,593653],"total":3066507},{"prov":"Gorontalo","vals":[10400,0,0,1549,7738,52,0,0,0,0,0,248,30,821,350,2382],"total":23570},{"prov":"Sulawesi Barat","vals":[98995,663,0,57175,104483,116676,11905,0,0,9266,2820,0,0,1385,158894,146588],"total":708850},{"prov":"Maluku","vals":[602872,0,0,150379,980892,632993,6178,5413,289,0,1128,1,0,684,404500,1152589],"total":3937918},{"prov":"Maluku Utara","vals":[2101533,0,0,117892,1449936,1396652,0,0,0,0,8300,0,0,34994,622132,2244570],"total":7976009},{"prov":"Papua Barat","vals":[11907,501,0,8244,51004,23381,2702,2832,3345,2597,268,884,1287,2897,28702,125852],"total":266403},{"prov":"Papua Barat Daya","vals":[8759,0,0,3026,9060,8022,0,0,0,0,75,0,0,285,5023,53506],"total":87756},{"prov":"Papua","vals":[567600,0,0,364692,655131,1682053,2790,655,93800,50,3260,5270,0,9425,1551010,1521762],"total":6457498},{"prov":"Papua Selatan","vals":[512,0,0,0,371,200,0,0,0,0,0,0,0,0,627,0],"total":1710},{"prov":"Papua Tengah","vals":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"total":0},{"prov":"Papua Pegunungan","vals":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"total":0}],"2025":[{"prov":"Aceh","vals":[1975154,138984,0,44284,1884647,729473,2885,16550,5511,20,366,0,0,13155,650654,752653],"total":6214336},{"prov":"Sumatera Utara","vals":[17986465,1593645,0,1406510,10002788,1011662,6667,5609,19725,5624,1047,584,3400,12205,476655,2496401],"total":35028987},{"prov":"Sumatera Barat","vals":[3334123,1693871,0,211281,1558150,1479447,1230,21206,48455,29577,1571,286,79,22177,3409270,564793],"total":12375516},{"prov":"Riau","vals":[854314,34492,0,400640,594397,1242274,47537,16422,74176,17358,3468,7987,7867,135480,1177121,2677000],"total":7290533},{"prov":"Jambi","vals":[1992946,6235,0,196304,733785,1503196,19653,3480,30694,251204,1794,20086,13292,22091,287751,1188697],"total":6271208},{"prov":"Sumatera Selatan","vals":[1785017,10526,0,1989846,1137680,2673855,8791,31584,28785,46929,13770,29517,16825,61656,119896,1385099],"total":9339776},{"prov":"Bengkulu","vals":[5122511,50006,0,489703,4035094,1281315,57970,63558,32866,5471,210,4260,0,25295,154817,622099],"total":11945175},{"prov":"Lampung","vals":[1349770,120175,0,9178062,924711,870535,57051,27253,70052,39381,31036,79025,55865,179235,343403,715474],"total":14041028},{"prov":"Kepulauan Bangka Belitung","vals":[201273,29,0,277642,266716,277711,0,0,0,0,0,0,0,8304,283161,345311],"total":1660147},{"prov":"Kepulauan Riau","vals":[32087,0,0,15480,29061,67287,834,7,3733,6750,449,213,178,2397,116545,227814],"total":502835},{"prov":"DKI Jakarta","vals":[1653,144,0,841,895,942,577,2198,3154,1327,1613,751,800,1482,11428,1625],"total":29430},{"prov":"Jawa Barat","vals":[37546855,110506701,0,20934956,27962529,30038511,90693,420530,130341,552387,7296,39710,283536,34867,3622179,9062648],"total":241233739},{"prov":"Jawa Tengah","vals":[27364208,33736882,0,6415288,15010281,10387330,328109,293113,221715,237604,26476,562217,295204,1646027,5240223,5195515],"total":106960192},{"prov":"DI Yogyakarta","vals":[4972496,141566,0,959873,1677042,749378,521682,675841,97650,63732,65805,454845,296366,1087328,615554,961367],"total":13340525},{"prov":"Jawa Timur","vals":[41155185,5422897,0,3730531,57394293,8790711,774633,66692,980339,618737,102538,1948578,987966,28766220,28242944,4646867],"total":183629131},{"prov":"Banten","vals":[847812,197520,0,943990,920871,914151,66130,984,10580,15582,542,3200,160,3709,2539367,377070],"total":6841668},{"prov":"Bali","vals":[1678450,17,0,262812,1115072,45270,0,62650,0,29,0,0,0,1419,2546,405725],"total":3573990},{"prov":"Nusa Tenggara Barat","vals":[241767,125186,0,95100,485948,160016,1930,3812,10761,6738,115,0,6558,24727,88833,89210],"total":1340701},{"prov":"Nusa Tenggara Timur","vals":[1376574,634,0,158287,3097738,712885,2000,1548,13440,3316,5088,6071,6942,136763,618425,1219757],"total":7359468},{"prov":"Kalimantan Barat","vals":[4702906,11211,0,391874,685233,659402,23153,1848469,1474851,57453,770,52291,36850,69072,384446,1051903],"total":11449884},{"prov":"Kalimantan Tengah","vals":[183139,410,0,120471,153914,122622,6148,939,11835,4503,0,2920,179,13475,226848,334742],"total":1182145},{"prov":"Kalimantan Selatan","vals":[2048196,763,0,1142823,751390,463001,153,6804,14203,2139,179,980,45731,16997,461494,93400],"total":5048253},{"prov":"Kalimantan Timur","vals":[275047,236,0,76714,217817,203452,1954,1219,7932,18743,18,4810,3139,27651,1853054,718171],"total":3409957},{"prov":"Kalimantan Utara","vals":[1071913,4,0,124001,564587,696893,31481,2550,0,26461,0,52164,4244,44474,800643,1596761],"total":5016176},{"prov":"Sulawesi Utara","vals":[1354307,0,0,3555,501324,252275,0,377,680,451,650,0,0,57425,46304,1823753],"total":4041101},{"prov":"Sulawesi Tengah","vals":[622972,1413,0,242534,374779,284570,25213,5837,114318,75955,28014,23472,530,67546,1994871,960138],"total":4822162},{"prov":"Sulawesi Selatan","vals":[5330023,1753,0,343214,13718442,2916950,15131,3951,9641,10007,3024,359,542,86135,2885073,5786850],"total":31111095},{"prov":"Sulawesi Tenggara","vals":[488283,126,0,81035,171494,111609,859,1433,13287,1974,2079,68079,683,35808,498888,438048],"total":1913685},{"prov":"Gorontalo","vals":[7776,0,0,1887,4986,186,0,0,0,0,0,91,0,715,300,4689],"total":20630},{"prov":"Sulawesi Barat","vals":[78101,941,0,40573,111082,83319,3940,0,0,5180,1910,0,0,12517,81641,152338],"total":571542},{"prov":"Maluku","vals":[667986,700,0,110770,724165,900618,4515,4000,384,4080,1455,0,2600,2795,360984,664432],"total":3449484},{"prov":"Maluku Utara","vals":[2172549,0,0,93917,644379,1157124,0,0,0,0,13901,0,0,21299,612003,2467666],"total":7182838},{"prov":"Papua Barat","vals":[3820,0,0,1634,12700,9301,1348,162,0,221,57,304,99,740,112,26049],"total":56547},{"prov":"Papua Barat Daya","vals":[11955,0,0,36,9696,20749,0,0,90,0,0,0,0,0,4270,148270],"total":195066},{"prov":"Papua","vals":[128555,0,0,16240,26865,67420,3120,71,110135,0,1756,4290,0,16880,0,207],"total":375539},{"prov":"Papua Selatan","vals":[175,0,0,0,631,500,0,10,0,0,0,0,0,0,1555,2655],"total":5526},{"prov":"Papua Tengah","vals":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"total":0},{"prov":"Papua Pegunungan","vals":[1274,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"total":1274}]};
+    const BENEFITS = {"Jahe": {"manfaat": "Menghangatkan tubuh, meredakan mual, batuk, dan masuk angin.", "olahan": "Wedang jahe, jahe instan, permen jahe, minyak atsiri.", "kategori": "Rimpang"}, "Kapulaga": {"manfaat": "Membantu pencernaan, menyegarkan napas, dan bumbu rempah premium.", "olahan": "Bumbu gulai/kari, campuran jamu, kopi rempah, teh herbal.", "kategori": "Buah/Biji"}, "Keji Beling": {"manfaat": "Data nasional tidak tercatat (kosong/...) pada 2021–2025; tradisional untuk saluran kemih.", "olahan": "Teh daun kering, kapsul herbal.", "kategori": "Daun"}, "Kencur": {"manfaat": "Meredakan batuk, meningkatkan nafsu makan, dan menyegarkan tenggorokan.", "olahan": "Beras kencur, bumbu seblak/urap, jamu tradisional.", "kategori": "Rimpang"}, "Kunyit": {"manfaat": "Anti-inflamasi alami (kurkumin), menjaga daya tahan tubuh dan lambung.", "olahan": "Kunyit asam, bumbu masakan, serbuk instan, kosmetik alami.", "kategori": "Rimpang"}, "Laos/Lengkuas": {"manfaat": "Antijamur, membantu melancarkan pencernaan, dan penyedap masakan.", "olahan": "Bumbu rendang/soto, minyak atsiri, jamu tradisional.", "kategori": "Rimpang"}, "Lempuyang": {"manfaat": "Meredakan pegal linu, meningkatkan nafsu makan, dan antiradang.", "olahan": "Jamu cabe puyang, ekstrak herbal.", "kategori": "Rimpang"}, "Lidah Buaya": {"manfaat": "Menyehatkan kulit, melembapkan, dan melancarkan pencernaan.", "olahan": "Minuman gel lidah buaya, skincare, sampo herbal.", "kategori": "Daun/Gel"}, "Mahkota Dewa": {"manfaat": "Antioksidan tinggi, secara tradisional membantu menurunkan gula darah & kolesterol.", "olahan": "Teh irisan kering, kapsul ekstrak.", "kategori": "Buah"}, "Mengkudu/Pace": {"manfaat": "Menjaga tekanan darah, meningkatkan imunitas, dan meredakan nyeri sendi.", "olahan": "Sari buah mengkudu, kapsul herbal.", "kategori": "Buah"}, "Sambiloto": {"manfaat": "Dikenal pahit namun ampuh membantu meredakan demam, flu, dan radang.", "olahan": "Jamu pahitan, kapsul ekstrak sambiloto.", "kategori": "Daun/Batang"}, "Temuireng": {"manfaat": "Membantu menambah nafsu makan dan menjaga kesehatan pencernaan.", "olahan": "Jamu tradisional, serbuk herbal.", "kategori": "Rimpang"}, "Temukunci": {"manfaat": "Bumbu sayur bening khas Nusantara & baik untuk kesehatan pencernaan.", "olahan": "Bumbu dapur, jamu herbal.", "kategori": "Rimpang"}, "Temulawak": {"manfaat": "Menjaga fungsi hati (liver), menambah nafsu makan, dan meningkatkan stamina.", "olahan": "Jamu temulawak, minuman soda herbal, suplemen.", "kategori": "Rimpang"}, "Jeruk Nipis": {"manfaat": "Kaya vitamin C, membantu meredakan batuk, dan menyegarkan minuman.", "olahan": "Sirup jeruk nipis, bumbu soto/sambal, pembersih alami.", "kategori": "Buah"}, "Serai": {"manfaat": "Aromaterapi pengusir nyamuk, meredakan stres, dan bumbu dapur.", "olahan": "Minyak sereh wangi, teh serai, bumbu masakan.", "kategori": "Batang"}};
+    const JAVA_PROVS = ['DKI Jakarta', 'Jawa Barat', 'Jawa Tengah', 'DI Yogyakarta', 'Jawa Timur', 'Banten'];
+
+    let state = {
+      year: 2025,
+      cropIdx: -1,
+      tableCol: 'value',
+      tableAsc: false,
+      search: '',
+      benefitCat: 'Semua',
+      benefitQuery: ''
+    };
+
+    const fmt = n => Math.round(n).toLocaleString('id-ID');
+    const fmtTon = n => (n / 1000).toLocaleString('id-ID', { maximumFractionDigits: 1 }) + ' Ton';
+    const fmtJuta = n => (n / 1e6).toLocaleString('id-ID', { maximumFractionDigits: 2 }) + ' Jt Kg';
+    const pct = (a, b) => b ? ((a / b) * 100).toFixed(1).replace('.', ',') + '%' : '0%';
+    const isDark = () => document.documentElement.getAttribute('data-theme') === 'dark';
+    const chartColors = () => ({
+      text: isDark() ? '#cbd5e1' : '#475569',
+      grid: isDark() ? 'rgba(148,163,184,0.12)' : 'rgba(15,23,42,0.06)'
+    });
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2600);
+    }
+
+    // Populate dropdowns
+    const cropSel = document.getElementById('cropFilter');
+    const supSel = document.getElementById('supplierCrop');
+    CROPS.forEach((c, i) => {
+      const o1 = document.createElement('option'); o1.value = i; o1.textContent = c; cropSel.appendChild(o1);
+      if (c !== 'Keji Beling') {
+        const o2 = document.createElement('option'); o2.value = i; o2.textContent = c; supSel.appendChild(o2);
+      }
+    });
+
+    const provSel = document.getElementById('myProvSelect');
+    const allProvs = RAW['2025'].map(r => r.prov).sort();
+    allProvs.forEach(p => {
+      const o = document.createElement('option'); o.value = p; o.textContent = p;
+      if (p === 'Jawa Timur') o.selected = true;
+      provSel.appendChild(o);
+    });
+
+    // Benefit categories
+    const cats = ['Semua', ...new Set(Object.values(BENEFITS).map(b => b.kategori))];
+    const catWrap = document.getElementById('benefitCats');
+    cats.forEach(cat => {
+      const b = document.createElement('button');
+      b.className = 'chip' + (cat === 'Semua' ? ' active' : '');
+      b.textContent = cat;
+      b.addEventListener('click', () => {
+        catWrap.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+        b.classList.add('active');
+        state.benefitCat = cat;
+        renderBenefitCards();
+      });
+      catWrap.appendChild(b);
+    });
+
+    function getYearTotal(year, cropIdx) {
+      return (RAW[String(year)] || []).reduce((s, r) => s + (cropIdx === -1 ? r.total : r.vals[cropIdx]), 0);
+    }
+    function getProvRows(year, cropIdx) {
+      return (RAW[String(year)] || []).map(r => ({
+        prov: r.prov, value: cropIdx === -1 ? r.total : r.vals[cropIdx],
+        jahe: r.vals[0], kunyit: r.vals[4], laos: r.vals[5], serai: r.vals[15], kapulaga: r.vals[1], kencur: r.vals[3]
+      }));
+    }
+    function getCropTotals(year) {
+      const rows = RAW[String(year)] || [];
+      return CROPS.map((name, idx) => ({ name, val: rows.reduce((s, r) => s + r.vals[idx], 0) })).sort((a, b) => b.val - a.val);
+    }
+
+    let trendChart, cropChart, provChart, growthChart;
+
+    function renderAll() {
+      const year = state.year, cIdx = state.cropIdx;
+      const cLabel = cIdx === -1 ? 'Semua Jenis Tanaman' : CROPS[cIdx];
+      const cc = chartColors();
+
+      const totalNow = getYearTotal(year, cIdx);
+      const totalPrev = year > 2021 ? getYearTotal(year - 1, cIdx) : null;
+      const provList = getProvRows(year, cIdx).sort((a, b) => b.value - a.value);
+      const topProv = provList[0] || { prov: '-', value: 0 };
+      const cropTotals = getCropTotals(year);
+      const topCrop = cropTotals[0];
+      const allGrandTotal = getYearTotal(year, -1);
+      const javaTotal = provList.filter(p => JAVA_PROVS.includes(p.prov)).reduce((s, p) => s + p.value, 0);
+      const activeProvs = provList.filter(p => p.value > 0).length;
+
+      // Hero
+      document.getElementById('heroEyebrow').textContent = `📅 Tahun ${year} • ${cLabel}`;
+      document.getElementById('heroTitle').textContent = `Sorotan Produksi ${cLabel}`;
+      document.getElementById('heroDesc').textContent =
+        `Total produksi nasional mencapai ${fmt(totalNow)} Kg dengan sentra terbesar berada di ${topProv.prov} (kontribusi ${pct(topProv.value, totalNow)} dari total nasional).`;
+      document.getElementById('heroVal').textContent = fmtJuta(totalNow);
+      document.getElementById('heroTon').textContent = fmtTon(totalNow);
+
+      // KPIs
+      document.getElementById('kpiYearTag').textContent = year;
+      document.getElementById('kpiTotal').textContent = fmtJuta(totalNow);
+      const yoyBadge = document.getElementById('kpiYoYBadge');
+      if (totalPrev && totalPrev > 0) {
+        const diff = ((totalNow - totalPrev) / totalPrev) * 100;
+        yoyBadge.textContent = `${diff >= 0 ? '▲ +' : '▼ '}${diff.toFixed(1).replace('.', ',') }% YoY`;
+        yoyBadge.className = 'kpi-badge ' + (diff >= 0 ? 'up' : 'down');
+        document.getElementById('kpiTotalSub').textContent = `Tahun ${year - 1}: ${fmtJuta(totalPrev)}`;
+      } else {
+        yoyBadge.textContent = 'Basis Awal';
+        yoyBadge.className = 'kpi-badge';
+        document.getElementById('kpiTotalSub').textContent = `${fmt(totalNow)} Kg`;
+      }
+
+      document.getElementById('kpiTopProv').textContent = topProv.prov;
+      document.getElementById('kpiTopProvPct').textContent = pct(topProv.value, totalNow);
+      document.getElementById('kpiTopProvSub').textContent = `${fmtJuta(topProv.value)}`;
+
+      document.getElementById('kpiTopCrop').textContent = topCrop.name;
+      document.getElementById('kpiTopCropPct').textContent = pct(topCrop.val, allGrandTotal);
+      document.getElementById('kpiTopCropSub').textContent = `${fmtJuta(topCrop.val)} (Nasional)`;
+
+      document.getElementById('kpiJavaShare').textContent = pct(javaTotal, totalNow);
+      document.getElementById('kpiProvActive').textContent = `${activeProvs} Provinsi`;
+
+      // Subtitles
+      document.getElementById('trendSub').textContent = `Komoditas: ${cLabel} (dalam Juta Kg)`;
+      document.getElementById('cropChartSub').textContent = `Tahun ${year} (seluruh provinsi, Juta Kg)`;
+      document.getElementById('provChartSub').textContent = `Tahun ${year} • ${cLabel} (Juta Kg)`;
+      document.getElementById('champSub').textContent = `Provinsi penyumbang terbesar tahun ${year}`;
+
+      // Trend Chart
+      const years = [2021, 2022, 2023, 2024, 2025];
+      if (trendChart) trendChart.destroy();
+      trendChart = new Chart(document.getElementById('trendChart'), {
+        type: 'line',
+        data: {
+          labels: years.map(y => y === year ? `★ ${y}` : String(y)),
+          datasets: [{
+            label: cLabel,
+            data: years.map(y => Number((getYearTotal(y, cIdx) / 1e6).toFixed(2))),
+            borderColor: '#059669',
+            backgroundColor: 'rgba(16, 185, 129, 0.14)',
+            fill: true,
+            tension: 0.35,
+            borderWidth: 3,
+            pointRadius: years.map(y => y === year ? 7 : 4.5),
+            pointHoverRadius: 9,
+            pointBackgroundColor: years.map(y => y === year ? '#f59e0b' : '#059669'),
+            pointBorderColor: '#fff',
+            pointBorderWidth: 2
+          }]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          scales: {
+            x: { ticks: { color: cc.text, font: { weight: '600' } }, grid: { display: false } },
+            y: { beginAtZero: true, ticks: { color: cc.text }, grid: { color: cc.grid } }
+          },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              padding: 10, cornerRadius: 8,
+              callbacks: { label: ctx => ` ${ctx.parsed.y.toLocaleString('id-ID')} Jt Kg` }
+            }
+          }
+        }
+      });
+
+      // Top 8 Crops
+      const top8 = cropTotals.slice(0, 8);
+      if (cropChart) cropChart.destroy();
+      cropChart = new Chart(document.getElementById('cropChart'), {
+        type: 'bar',
+        data: {
+          labels: top8.map(x => x.name),
+          datasets: [{
+            data: top8.map(x => Number((x.val / 1e6).toFixed(2))),
+            backgroundColor: top8.map(x => (cIdx !== -1 && x.name === CROPS[cIdx]) ? '#f59e0b' : '#0d9488'),
+            borderRadius: 7,
+            barPercentage: 0.72
+          }]
+        },
+        options: {
+          indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+          scales: {
+            x: { beginAtZero: true, ticks: { color: cc.text }, grid: { color: cc.grid } },
+            y: { ticks: { color: cc.text, font: { weight: '600' } }, grid: { display: false } }
+          },
+          plugins: {
+            legend: { display: false },
+            tooltip: { callbacks: { label: ctx => ` ${ctx.parsed.x.toLocaleString('id-ID')} Jt Kg` } }
+          }
+        }
+      });
+
+      // Top 12 Prov Chart
+      const top12 = provList.slice(0, 12);
+      if (provChart) provChart.destroy();
+      provChart = new Chart(document.getElementById('provChart'), {
+        type: 'bar',
+        data: {
+          labels: top12.map(x => x.prov),
+          datasets: [{
+            data: top12.map(x => Number((x.value / 1e6).toFixed(2))),
+            backgroundColor: top12.map((_, i) => i === 0 ? '#065f46' : i < 3 ? '#059669' : '#10b981'),
+            borderRadius: 7,
+            barPercentage: 0.72
+          }]
+        },
+        options: {
+          indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+          scales: {
+            x: { beginAtZero: true, ticks: { color: cc.text }, grid: { color: cc.grid } },
+            y: { ticks: { color: cc.text, font: { weight: '600' } }, grid: { display: false } }
+          },
+          plugins: {
+            legend: { display: false },
+            tooltip: { callbacks: { label: ctx => ` ${ctx.parsed.x.toLocaleString('id-ID')} Jt Kg` } }
+          }
+        }
+      });
+
+      renderGrowthChart(cc);
+      renderChampTable();
+      renderSupplierFinder();
+      renderMyProv();
+      renderHScroll(cropTotals, allGrandTotal);
+      renderTable(provList, totalNow, cLabel);
+    }
+
+    function renderGrowthChart(cc) {
+      const items = CROPS.map((name, i) => {
+        const v21 = getYearTotal(2021, i), v25 = getYearTotal(2025, i);
+        return { name, p: v21 > 0 ? ((v25 - v21) / v21) * 100 : 0 };
+      }).filter(x => x.name !== 'Keji Beling').sort((a, b) => b.p - a.p);
+
+      if (growthChart) growthChart.destroy();
+      growthChart = new Chart(document.getElementById('growthChart'), {
+        type: 'bar',
+        data: {
+          labels: items.map(x => x.name),
+          datasets: [{
+            data: items.map(x => Number(x.p.toFixed(1))),
+            backgroundColor: items.map(x => x.p >= 0 ? '#10b981' : '#ef4444'),
+            borderRadius: 6
+          }]
+        },
+        options: {
+          indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+          scales: {
+            x: { ticks: { color: cc.text, callback: v => (v > 0 ? '+' : '') + v + '%' }, grid: { color: cc.grid } },
+            y: { ticks: { color: cc.text, font: { weight: '600' } }, grid: { display: false } }
+          },
+          plugins: {
+            legend: { display: false },
+            tooltip: { callbacks: { label: ctx => ` ${ctx.parsed.x > 0 ? '+' : ''}${ctx.parsed.x}%` } }
+          }
+        }
+      });
+    }
+
+    function renderChampTable() {
+      const rows = RAW[String(state.year)] || [];
+      document.getElementById('champTableBody').innerHTML = CROPS.map((name, i) => {
+        const top = [...rows].sort((a, b) => b.vals[i] - a.vals[i])[0];
+        const tot = rows.reduce((s, r) => s + r.vals[i], 0);
+        if (!tot) return `<tr><td><b>${name}</b></td><td>-</td><td class="num">0</td><td class="num">0%</td></tr>`;
+        return `<tr><td><b>${name}</b></td><td>${top.prov}</td><td class="num">${fmt(top.vals[i])}</td><td class="num"><span class="share-pill">${pct(top.vals[i], tot)}</span></td></tr>`;
+      }).join('');
+    }
+
+    function renderSupplierFinder() {
+      const idx = Number(supSel.value);
+      const rows = RAW[String(state.year)] || [];
+      const top3 = [...rows].sort((a, b) => b.vals[idx] - a.vals[idx]).slice(0, 3);
+      const tot = rows.reduce((s, r) => s + r.vals[idx], 0);
+      const maxV = top3[0]?.vals[idx] || 1;
+      const cls = ['', 'silver', 'bronze'];
+      document.getElementById('supplierResult').innerHTML = top3.map((r, i) => `
+        <div class="rank-item">
+          <div class="rank-num ${cls[i]}">${i + 1}</div>
+          <div class="rank-info">
+            <strong>${r.prov}</strong>
+            <span>Porsi ${pct(r.vals[idx], tot)} dari pasokan nasional ${state.year}</span>
+            <div class="rank-bar-bg"><div class="rank-bar-fill" style="width:${Math.round(r.vals[idx] / maxV * 100)}%"></div></div>
+          </div>
+          <div class="rank-val">
+            <strong>${fmtJuta(r.vals[idx])}</strong>
+            <small>${fmt(r.vals[idx])} Kg</small>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderMyProv() {
+      const pName = provSel.value;
+      const row = (RAW[String(state.year)] || []).find(r => r.prov === pName);
+      if (!row) return;
+      const top3 = CROPS.map((name, i) => ({ name, val: row.vals[i] })).sort((a, b) => b.val - a.val).slice(0, 3);
+      const maxV = top3[0]?.val || 1;
+      const cls = ['', 'silver', 'bronze'];
+      document.getElementById('myProvResult').innerHTML = top3.map((c, i) => `
+        <div class="rank-item">
+          <div class="rank-num ${cls[i]}">${i + 1}</div>
+          <div class="rank-info">
+            <strong>${c.name}</strong>
+            <span>Kontribusi ${pct(c.val, row.total)} di ${pName}</span>
+            <div class="rank-bar-bg"><div class="rank-bar-fill" style="width:${maxV ? Math.round(c.val / maxV * 100) : 0}%"></div></div>
+          </div>
+          <div class="rank-val">
+            <strong>${fmtJuta(c.val)}</strong>
+            <small>${fmt(c.val)} Kg</small>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderBenefitCards() {
+      const q = state.benefitQuery.toLowerCase();
+      const filtered = Object.entries(BENEFITS).filter(([name, info]) => {
+        const matchCat = state.benefitCat === 'Semua' || info.kategori === state.benefitCat;
+        const matchQ = !q || name.toLowerCase().includes(q) || info.manfaat.toLowerCase().includes(q) || info.olahan.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+      const wrap = document.getElementById('benefitCards');
+      if (!filtered.length) {
+        wrap.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">Tidak ada tanaman yang cocok dengan pencarian "${state.benefitQuery}".</div>`;
+        return;
+      }
+      wrap.innerHTML = filtered.map(([name, info]) => `
+        <div class="benefit-card">
+          <div class="benefit-top">
+            <h4>${name}</h4>
+            <span class="cat-pill">${info.kategori}</span>
+          </div>
+          <p>${info.manfaat}</p>
+          <div class="benefit-olahan"><b>Ide Olahan:</b> ${info.olahan}</div>
+        </div>
+      `).join('');
+    }
+
+    function renderTable(list, grandTotal, cLabel) {
+      const head = document.getElementById('tableHead');
+      head.innerHTML = `<tr>
+        <th data-col="prov">Provinsi ⇅</th>
+        <th class="num" data-col="value">${state.cropIdx === -1 ? 'Total (Kg)' : cLabel + ' (Kg)'} ⇅</th>
+        <th class="num" data-col="jahe">Jahe ⇅</th>
+        <th class="num" data-col="kunyit">Kunyit ⇅</th>
+        <th class="num" data-col="laos">Laos ⇅</th>
+        <th class="num" data-col="serai">Serai ⇅</th>
+        <th class="num" data-col="kapulaga">Kapulaga ⇅</th>
+        <th class="num">Porsi</th>
+      </tr>`;
+      head.querySelectorAll('th[data-col]').forEach(th => {
+        th.addEventListener('click', () => {
+          const col = th.dataset.col;
+          if (state.tableCol === col) state.tableAsc = !state.tableAsc;
+          else { state.tableCol = col; state.tableAsc = col === 'prov'; }
+          renderTable(list, grandTotal, cLabel);
+        });
+      });
+      const q = state.search.toLowerCase();
+      let rows = list.filter(x => x.prov.toLowerCase().includes(q));
+      rows.sort((a, b) => typeof a[state.tableCol] === 'string'
+        ? (state.tableAsc ? a[state.tableCol].localeCompare(b[state.tableCol]) : b[state.tableCol].localeCompare(a[state.tableCol]))
+        : (state.tableAsc ? a[state.tableCol] - b[state.tableCol] : b[state.tableCol] - a[state.tableCol]));
+      document.getElementById('tableMeta').textContent = `Menampilkan ${rows.length} dari ${list.length} provinsi • Tahun ${state.year} (satuan: Kg)`;
+      const body = document.getElementById('tableBody');
+      if (!rows.length) {
+        body.innerHTML = `<tr><td colspan="8" class="empty-state">Tidak ada provinsi ditemukan untuk "${state.search}".</td></tr>`;
+        return;
+      }
+      body.innerHTML = rows.map(r => `<tr>
+        <td><b>${r.prov}</b></td>
+        <td class="num"><b>${fmt(r.value)}</b></td>
+        <td class="num">${fmt(r.jahe)}</td>
+        <td class="num">${fmt(r.kunyit)}</td>
+        <td class="num">${fmt(r.laos)}</td>
+        <td class="num">${fmt(r.serai)}</td>
+        <td class="num">${fmt(r.kapulaga)}</td>
+        <td class="num"><span class="share-pill">${pct(r.value, grandTotal)}</span></td>
+      </tr>`).join('');
+    }
+
+    // Switch tab helper
+    function switchTab(tabId) {
+      document.querySelectorAll('#navTabs .tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + tabId));
+    }
+
+    // Listeners
+    document.getElementById('brandHome').addEventListener('click', () => switchTab('ringkasan'));
+    document.querySelectorAll('#navTabs .tab-btn').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
+    document.querySelectorAll('#yearFilters .pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#yearFilters .pill').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.year = Number(btn.dataset.year);
+        renderAll();
+      });
+    });
+    cropSel.addEventListener('change', e => { state.cropIdx = e.target.value === 'ALL' ? -1 : Number(e.target.value); renderAll(); });
+    document.getElementById('resetFiltersBtn').addEventListener('click', () => {
+      state.year = 2025; state.cropIdx = -1;
+      cropSel.value = 'ALL';
+      document.querySelectorAll('#yearFilters .pill').forEach(b => b.classList.toggle('active', b.dataset.year === '2025'));
+      renderAll();
+      showToast('Filter direset ke Tahun 2025 • Semua Tanaman');
+    });
+    supSel.addEventListener('change', renderSupplierFinder);
+    provSel.addEventListener('change', renderMyProv);
+    document.getElementById('benefitSearch').addEventListener('input', e => { state.benefitQuery = e.target.value; renderBenefitCards(); });
+    document.getElementById('tableSearch').addEventListener('input', e => {
+      state.search = e.target.value;
+      renderTable(getProvRows(state.year, state.cropIdx), getYearTotal(state.year, state.cropIdx), state.cropIdx === -1 ? 'Semua' : CROPS[state.cropIdx]);
+    });
+    document.getElementById('exportCsvBtn').addEventListener('click', () => {
+      const rows = RAW[String(state.year)] || [];
+      const csv = [['Provinsi', ...CROPS, 'Total'].join(','), ...rows.map(r => [`"${r.prov}"`, ...r.vals, r.total].join(','))].join('\n');
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
+      a.download = `biofarmaka-indonesia-${state.year}.csv`;
+      a.click();
+      showToast(`File CSV tahun ${state.year} berhasil diunduh`);
+    });
+    document.getElementById('themeToggle').addEventListener('click', () => {
+      const next = isDark() ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      document.getElementById('themeToggle').textContent = next === 'dark' ? '☀️' : '🌙';
+      renderAll();
+    });
+
+    
+    function renderHScroll(cropTotals, grandTotal) {
+      const track = document.getElementById('hscrollTrack');
+      if (!track) return;
+      const maxVal = cropTotals[0]?.val || 1;
+      track.innerHTML = cropTotals.map((item, rankIdx) => {
+        const origIdx = CROPS.indexOf(item.name);
+        const isActive = state.cropIdx === origIdx;
+        const cat = (BENEFITS[item.name] && BENEFITS[item.name].kategori) || 'Herbal';
+        const w = maxVal > 0 ? Math.round((item.val / maxVal) * 100) : 0;
+        return `
+          <div class="h-crop-card ${isActive ? 'active' : ''}" data-idx="${origIdx}" title="Klik untuk filter ${item.name}">
+            <div class="h-crop-top">
+              <span class="h-crop-rank">#${rankIdx + 1}</span>
+              <span class="h-crop-cat">${cat}</span>
+            </div>
+            <div class="h-crop-name">${item.name}</div>
+            <div class="h-crop-val">${fmtJuta(item.val)}</div>
+            <div class="h-crop-bar"><div class="h-crop-bar-fill" style="width:${w}%"></div></div>
+            <div class="h-crop-meta">${pct(item.val, grandTotal)} dari total nasional ${state.year}</div>
+          </div>
+        `;
+      }).join('');
+
+      track.querySelectorAll('.h-crop-card').forEach(card => {
+        card.addEventListener('click', () => {
+          const idx = Number(card.dataset.idx);
+          if (state.cropIdx === idx) {
+            state.cropIdx = -1;
+            cropSel.value = 'ALL';
+            showToast('Menampilkan semua jenis tanaman');
+          } else {
+            state.cropIdx = idx;
+            cropSel.value = String(idx);
+            showToast(`Filter aktif: ${CROPS[idx]}`);
+          }
+          renderAll();
+        });
+      });
+    }
+
+    // Parallax scroll effect & progress bar
+    function setupParallax() {
+      const progress = document.getElementById('scrollProgress');
+      const heroPattern = document.getElementById('heroBgPattern');
+      const orb1 = document.getElementById('heroOrb1');
+      const orb2 = document.getElementById('heroOrb2');
+      const orb3 = document.getElementById('heroOrb3');
+      const blob1 = document.getElementById('bgBlob1');
+      const blob2 = document.getElementById('bgBlob2');
+      const hero = document.getElementById('parallaxHero');
+
+      window.addEventListener('scroll', () => {
+        const y = window.scrollY;
+        const docH = document.documentElement.scrollHeight - window.innerHeight;
+        if (progress && docH > 0) {
+          progress.style.width = Math.min(100, (y / docH) * 100) + '%';
+        }
+        if (heroPattern) heroPattern.style.transform = `translate3d(0, ${y * 0.14}px, 0)`;
+        if (orb1) orb1.style.transform = `translate3d(${y * -0.05}px, ${y * 0.22}px, 0)`;
+        if (orb2) orb2.style.transform = `translate3d(${y * 0.08}px, ${y * -0.15}px, 0)`;
+        if (orb3) orb3.style.transform = `translate3d(${y * -0.04}px, ${y * 0.18}px, 0)`;
+        if (blob1) blob1.style.transform = `translate3d(0, ${y * 0.18}px, 0)`;
+        if (blob2) blob2.style.transform = `translate3d(0, ${y * -0.12}px, 0)`;
+      }, { passive: true });
+
+      // Subtle mouse-move 3D parallax inside Hero
+      if (hero) {
+        hero.addEventListener('mousemove', e => {
+          const rect = hero.getBoundingClientRect();
+          const mx = (e.clientX - rect.left) / rect.width - 0.5;
+          const my = (e.clientY - rect.top) / rect.height - 0.5;
+          if (orb1) orb1.style.transform = `translate3d(${mx * -26}px, ${my * -18}px, 0)`;
+          if (orb2) orb2.style.transform = `translate3d(${mx * 22}px, ${my * 16}px, 0)`;
+          if (orb3) orb3.style.transform = `translate3d(${mx * -14}px, ${my * 20}px, 0)`;
+          if (heroPattern) heroPattern.style.transform = `translate3d(${mx * -10}px, ${my * -8}px, 0)`;
+        });
+        hero.addEventListener('mouseleave', () => {
+          if (orb1) orb1.style.transform = '';
+          if (orb2) orb2.style.transform = '';
+          if (orb3) orb3.style.transform = '';
+          if (heroPattern) heroPattern.style.transform = '';
+        });
+      }
+
+      // IntersectionObserver for reveal-on-scroll
+      const obs = new IntersectionObserver(entries => {
+        entries.forEach(en => {
+          if (en.isIntersecting) en.target.classList.add('visible');
+        });
+      }, { threshold: 0.08 });
+      document.querySelectorAll('.reveal-on-scroll').forEach(el => obs.observe(el));
+    }
+
+    // Horizontal scroll drag, wheel, and arrow buttons
+    function setupHorizontalScroll() {
+      const vp = document.getElementById('hscrollViewport');
+      const leftBtn = document.getElementById('hscrollLeft');
+      const rightBtn = document.getElementById('hscrollRight');
+      if (!vp) return;
+
+      if (leftBtn) leftBtn.addEventListener('click', () => vp.scrollBy({ left: -280, behavior: 'smooth' }));
+      if (rightBtn) rightBtn.addEventListener('click', () => vp.scrollBy({ left: 280, behavior: 'smooth' }));
+
+      vp.addEventListener('wheel', e => {
+        if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+          e.preventDefault();
+          vp.scrollLeft += e.deltaY * 1.1;
+        }
+      }, { passive: false });
+
+      let isDown = false, startX = 0, scrollStart = 0;
+      vp.addEventListener('mousedown', e => {
+        isDown = true;
+        startX = e.pageX - vp.offsetLeft;
+        scrollStart = vp.scrollLeft;
+      });
+      vp.addEventListener('mouseleave', () => { isDown = false; });
+      vp.addEventListener('mouseup', () => { isDown = false; });
+      vp.addEventListener('mousemove', e => {
+        if (!isDown) return;
+        e.preventDefault();
+        const x = e.pageX - vp.offsetLeft;
+        vp.scrollLeft = scrollStart - (x - startX) * 1.25;
+      });
+    }
+
+    renderBenefitCards();
+    renderAll();
+    setupParallax();
+    setupHorizontalScroll();
+  </script>
+</body>
+</html>
